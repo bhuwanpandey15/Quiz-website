@@ -4,20 +4,17 @@ const quizData = [
     Options: ["Bill Gates", "Larry Page & Sergey Brin", "Mark Zuckerberg", "Elon Musk"],
     correct: 1
   },
-
   {
     Question: "Which is not Programming language ?",
     Options: ["Python", "Java", "HTML", "C++"],
     correct: 2
   },
-
   {
     Question: "What does HTML stand for ?",
     Options: ["Hyper Text Markup Language", "High Text Machine Language",
       "Hyperlink and Text Mark Language", "Home Tool Markup Language"],
     correct: 0
   },
-
   {
     Question: "Who is known as the Father of Computer ?",
     Options: ["Alan Turing", "Charles Babbage", "Bill Gates", "Steve Jobs"],
@@ -30,6 +27,7 @@ const quizData = [
     correct: 1
   }
 ];
+
 
 let i = 0, score = 0;
 
@@ -45,6 +43,9 @@ const load = () => {
     $(`option_${n}`).innerText = quizData[i].Options[n - 1]
   );
 };
+
+
+
 
 const selected = () => {
   let ans = null;
@@ -68,3 +69,5 @@ $("submit").onclick = () => {
 };
 
 load();
+
+
