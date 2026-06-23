@@ -1,73 +1,81 @@
 const quizData = [
   {
-    Question: "Who is the Founder of google ?",
-    Options: ["Bill Gates", "Larry Page & Sergey Brin", "Mark Zuckerberg", "Elon Musk"],
-    correct: 1
+    question: "Who is the Founder of google ?",
+    options: ["Bill Gates", "Larry Page & Sergey Brin", "Mark Zuckerberg", "Elon Musk"],
+    answer: 1
   },
   {
-    Question: "Which is not Programming language ?",
-    Options: ["Python", "Java", "HTML", "C++"],
-    correct: 2
+    question: "Which is not Programming language ?",
+    options: ["Python", "Java", "HTML", "C++"],
+    answer: 2
   },
   {
-    Question: "What does HTML stand for ?",
-    Options: ["Hyper Text Markup Language", "High Text Machine Language",
+    question: "What does HTML stand for ?",
+    options: ["Hyper Text Markup Language", "High Text Machine Language",
       "Hyperlink and Text Mark Language", "Home Tool Markup Language"],
-    correct: 0
+    answer: 0
   },
   {
-    Question: "Who is known as the Father of Computer ?",
-    Options: ["Alan Turing", "Charles Babbage", "Bill Gates", "Steve Jobs"],
-    correct: 1
+    question: "Who is known as the Father of Computer ?",
+    options: ["Alan Turing", "Charles Babbage", "Bill Gates", "Steve Jobs"],
+    answer: 1
   },
   {
-    Question: "What is a protocol in computer networks ?",
-    Options: ["Type of software", "Set of rules for communication",
+    question: "What is a protocol in computer networks ?",
+    options: ["Type of software", "Set of rules for communication",
       "Hardware device", "Programming language"],
-    correct: 1
+    answer: 1
   }
 ];
 
 
-let i = 0, score = 0;
+let i = 0;
+let score = 0;
 
-const $ = id => document.getElementById(id);
-const $$ = sel => document.querySelectorAll(sel);
+function loadQuestion() {
+  document.getElementById("Question").innerText = quizData[i].question;
 
-const load = () => {
-  $$("input").forEach(x => x.checked = false);
+  document.getElementById("option_1").innerText = quizData[i].options[0];
+  document.getElementById("option_2").innerText = quizData[i].options[1];
+  document.getElementById("option_3").innerText = quizData[i].options[2];
+  document.getElementById("option_4").innerText = quizData[i].options[3];
 
-  $("Question").innerText = quizData[i].Question;
+  document.querySelectorAll(".answer").forEach(el => el.checked = false);
+}
 
-  [1, 2, 3, 4].forEach(n =>
-    $(`option_${n}`).innerText = quizData[i].Options[n - 1]
-  );
-};
+function getAnswer() {
+  let selected = -1;
 
+  document.querySelectorAll(".answer").forEach((el, index) => {
+    if (el.checked) selected = index;
+  });
 
+  return selected;
+}
 
+document.getElementById("submit").addEventListener("click", function () {
 
-const selected = () => {
-  let ans = null;
-  $$(".answer").forEach((el, idx) => el.checked && (ans = idx));
-  return ans;
-};
+  let ans = getAnswer();
 
-$("submit").onclick = () => {
+  if (ans === -1) {
+    alert("Select option");
+    return;
+  }
 
-  let s = selected();
-  if (s === null) return alert("Select option");
+  if (ans === quizData[i].answer) {
+    score++;
+  }
 
-  if (s === quizData[i].correct) score++;
   i++;
 
-  if (i < quizData.length) return load();
+  if (i < quizData.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("Quize").innerHTML =
+      `<h2>Your Score: ${score}/${quizData.length}</h2>
+       <button onclick="location.reload()">Restart</button>`;
+  }
+});
 
-  $("Quize").innerHTML =
-    `<h2>Score: ${score}/${quizData.length}</h2>
-    <button onclick="location.reload()">Restart</button>`;
-};
-
-load();
-
-
+// start quiz
+loadQuestion();
